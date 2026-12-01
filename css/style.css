@@ -1,54 +1,237 @@
 @charset "utf-8";
-/* 冒頭でimport */
-@import url('https://fonts.googleapis.com/css?family=Raleway:700&display=swap');
-@import url('https://fonts.googleapis.com/css?family=M+PLUS+Rounded+1c:400,700&display=swap&subset=japanese');
-/* フォントを指定したいところで */
 
-logo img{
-    border-radius: 50%;
-    width: 150px;
-    height: 150px;
-    object-fit: cover; /* 画像のトリミング */
-}
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;800&display=swap');
 
-logotohome img{
-    border-radius: 70%;
-    width: 70px;
-    height: 70px;
-    object-fit: cover; /* 画像のトリミング */
+:root {
+    --ink: #364056;
+    --muted: #747d91;
+    --accent: #8f95df;
+    --accent-2: #eda7bc;
+    --surface: rgba(255, 255, 255, 0.94);
 }
 
+* {
+    box-sizing: border-box;
+}
 
+html {
+    min-height: 100%;
+}
 
-/* ========== common ========== */
-html, body {
-	font-size: 16px;
-	font-family: sans-serif;
-	color: #393939;
-    margin-left: 15px;
-    margin-bottom: 40px;
-	background: #efefef;
+body {
+    min-height: 100vh;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 88px 40px 64px;
+    color: var(--ink);
+    font-family: "Noto Sans JP", sans-serif;
+    font-size: 16px;
+    background:
+        radial-gradient(circle at 8% 8%, rgba(173, 186, 238, 0.38), transparent 24rem),
+        radial-gradient(circle at 92% 82%, rgba(245, 196, 210, 0.38), transparent 22rem),
+        linear-gradient(135deg, #f8f9ff 0%, #fffafd 100%);
 }
-h1{
-    text-indent: 0em;
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.32;
+    background-image: linear-gradient(rgba(29, 36, 51, 0.035) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(29, 36, 51, 0.035) 1px, transparent 1px);
+    background-size: 32px 32px;
 }
-h2{
-    margin-left: 1em;
-    margin-top: 1em;
+
+logotohome,
+logo {
+    display: block;
 }
-h3{
-    margin-left: 2em;
+
+logotohome {
+    position: fixed;
+    top: 24px;
+    left: 28px;
+    z-index: 10;
 }
-div{
-    margin-top: 1em;
-    margin-left: 3em;
+
+logotohome a {
+    display: block;
 }
-p{
-    margin-left: 3em;
+
+logotohome img,
+logo img {
+    width: 62px;
+    height: 62px;
+    object-fit: cover;
+    border: 4px solid rgba(255, 255, 255, 0.92);
+    border-radius: 18px;
+    box-shadow: 0 10px 28px rgba(122, 126, 174, 0.16);
 }
-span.blackback{
-    text-indent: 3em;
-    background: #393939;
-    color: #efefef;
+
+h1 {
+    position: relative;
+    margin: 0 0 10px;
+    font-size: clamp(42px, 8vw, 76px);
+    line-height: 1;
+    letter-spacing: -0.055em;
+    font-weight: 800;
+}
+
+h1::after {
+    content: "";
+    display: block;
+    width: 78px;
+    height: 7px;
+    margin-top: 22px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 52px 0 18px;
+    color: #626a80;
+    font-size: 15px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+h2::before {
+    content: "";
+    width: 28px;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: portfolio;
+}
+
+li {
+    counter-increment: portfolio;
+}
+
+li a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 112px;
+    padding: 24px 54px 24px 78px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 700;
+    border: 1px solid rgba(143, 149, 223, 0.18);
+    border-radius: 22px;
+    background: var(--surface);
+    box-shadow: 0 14px 36px rgba(104, 112, 158, 0.10);
+    backdrop-filter: blur(12px);
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+li a::before {
+    content: counter(portfolio, decimal-leading-zero);
+    position: absolute;
+    left: 24px;
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    color: #4f5575;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #c9cef5, #f2bfd0);
+    box-shadow: 0 8px 18px rgba(143, 149, 223, 0.18);
+}
+
+li a::after {
+    content: "→";
+    position: absolute;
+    right: 24px;
+    color: var(--accent);
+    font-size: 22px;
+    transition: transform 180ms ease;
+}
+
+li a:hover {
+    transform: translateY(-4px);
+    border-color: rgba(143, 149, 223, 0.42);
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 18px 40px rgba(104, 112, 158, 0.16);
+}
+
+li a:hover::after {
+    transform: translateX(4px);
+}
+
+li a:focus-visible {
+    outline: 3px solid rgba(143, 149, 223, 0.38);
+    outline-offset: 4px;
+}
+
+li:nth-child(2n) a {
+    background: rgba(255, 255, 255, 0.90);
+}
+
+h3,
+div,
+p {
+    margin-left: 0;
+}
+
+span.blackback {
+    background: var(--ink);
+    color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    li a,
+    li a::after {
+        transition: none;
+    }
+}
+
+@media (max-width: 680px) {
+    body {
+        padding: 104px 20px 44px;
+    }
+
+    logotohome {
+        top: 18px;
+        left: 20px;
+    }
+
+    logotohome img,
+    logo img {
+        width: 54px;
+        height: 54px;
+    }
+
+    h1 {
+        font-size: 44px;
+    }
+
+    h2 {
+        margin-top: 38px;
+    }
+
+    ol {
+        grid-template-columns: 1fr;
+    }
+
+    li a {
+        min-height: 96px;
+    }
 }
 
