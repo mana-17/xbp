@@ -32,17 +32,6 @@ body {
         linear-gradient(135deg, #f8f9ff 0%, #fffafd 100%);
 }
 
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    opacity: 0.32;
-    background-image: linear-gradient(rgba(29, 36, 51, 0.035) 1px, transparent 1px),
-                      linear-gradient(90deg, rgba(29, 36, 51, 0.035) 1px, transparent 1px);
-    background-size: 32px 32px;
-}
-
 logotohome,
 logo {
     display: block;
@@ -234,4 +223,3 @@ span.blackback {
         min-height: 96px;
     }
 }
-

@@ -4,12 +4,12 @@
 
 :root {
     color-scheme: light;
-    --ink: #30364b;
-    --muted: #707990;
-    --line: rgba(114, 125, 165, 0.2);
-    --accent: #777fc4;
-    --accent-strong: #59649f;
-    --surface: rgba(255, 255, 255, 0.88);
+    --ink: #494454;
+    --muted: #817b8b;
+    --line: rgba(111, 101, 130, 0.16);
+    --accent: #8d7ca7;
+    --accent-strong: #706080;
+    --surface: rgba(255, 255, 255, 0.78);
     --surface-hover: #ffffff;
 }
 
@@ -20,6 +20,7 @@
 html {
     min-height: 100%;
     scroll-behavior: smooth;
+    background: #f6f4f8;
 }
 
 body {
@@ -35,25 +36,10 @@ body {
     line-height: 1.75;
     font-feature-settings: "palt";
     background:
-        radial-gradient(ellipse at 82% 4%, rgba(201, 211, 246, 0.7), transparent 30rem),
-        radial-gradient(ellipse at 0% 60%, rgba(214, 224, 246, 0.72), transparent 32rem),
-        radial-gradient(ellipse at 95% 85%, rgba(248, 218, 231, 0.68), transparent 30rem),
-        #f8f8fc;
+        radial-gradient(ellipse at 88% 0%, rgba(224, 217, 235, 0.72), transparent 34rem),
+        radial-gradient(ellipse at 0% 72%, rgba(231, 227, 238, 0.7), transparent 38rem),
+        #f6f4f8;
     -webkit-font-smoothing: antialiased;
-}
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0.38;
-    background-image:
-        linear-gradient(rgba(95, 106, 151, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(95, 106, 151, 0.045) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: linear-gradient(to bottom, black, transparent 88%);
 }
 
 logotohome,
@@ -79,56 +65,67 @@ logo img {
     width: 54px;
     height: 54px;
     object-fit: cover;
-    border: 1px solid rgba(255, 255, 255, 0.95);
-    border-radius: 16px;
+    border: 3px solid rgba(255, 255, 255, 0.94);
+    border-radius: 18px;
     background: #fff;
-    box-shadow: 0 10px 28px rgba(86, 93, 137, 0.16);
+    box-shadow: 0 8px 24px rgba(73, 63, 91, 0.12);
 }
 
 h1 {
     position: relative;
     max-width: 820px;
-    margin: 0 0 68px;
-    font-size: clamp(44px, 7.2vw, 76px);
+    margin: 0 0 64px;
+    font-size: clamp(32px, 5.2vw, 52px);
     line-height: 1.2;
-    letter-spacing: -0.065em;
+    letter-spacing: -0.055em;
     font-weight: 900;
     text-wrap: balance;
 }
 
 h1::before {
     content: "XBP  /  DESIGN PORTFOLIO";
-    display: block;
-    margin-bottom: 18px;
-    color: #707bbd;
+    display: table;
+    margin-bottom: 16px;
+    padding: 5px 11px;
+    color: var(--accent-strong);
     font-family: "Manrope", sans-serif;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 800;
-    letter-spacing: 0.28em;
+    letter-spacing: 0.2em;
+    border: 1px solid rgba(111, 96, 128, 0.18);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.5);
 }
 
 h1::after {
     content: "";
     display: block;
-    width: 68px;
+    width: 48px;
     height: 3px;
-    margin-top: 24px;
+    margin-top: 22px;
     border-radius: 99px;
-    background: linear-gradient(90deg, #929bd8, #e6aeca);
-    box-shadow: 0 0 18px rgba(146, 155, 216, 0.3);
+    background: var(--accent);
 }
 
 h2 {
     display: flex;
     align-items: center;
-    gap: 14px;
-    margin: 56px 0 18px;
+    gap: 12px;
+    margin: 54px 0 18px;
     color: var(--ink);
-    font-size: 19px;
+    font-size: 17px;
     line-height: 1.5;
     letter-spacing: 0.055em;
     font-weight: 700;
     counter-increment: section;
+}
+
+h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    margin-left: 6px;
+    background: linear-gradient(90deg, rgba(111, 101, 130, 0.24), transparent);
 }
 
 h2::before {
@@ -138,20 +135,20 @@ h2::before {
     width: 36px;
     height: 36px;
     place-items: center;
-    color: #586397;
+    color: var(--accent-strong);
     font-family: "Manrope", sans-serif;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.05em;
-    border: 1px solid rgba(129, 141, 197, 0.22);
-    border-radius: 11px;
-    background: linear-gradient(145deg, #e3e7fb, #f8e6ef);
+    border: 1px solid rgba(111, 101, 130, 0.18);
+    border-radius: 50%;
+    background: #eeeaf3;
 }
 
 ol {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 14px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -176,9 +173,9 @@ li a {
     line-height: 1.55;
     letter-spacing: 0.025em;
     border: 1px solid var(--line);
-    border-radius: 13px;
-    background: var(--surface);
-    box-shadow: 0 8px 24px rgba(76, 84, 125, 0.08);
+    border-radius: 15px;
+    background: linear-gradient(115deg, var(--surface), rgba(255, 255, 255, 0.62));
+    box-shadow: 0 8px 22px rgba(73, 63, 91, 0.06);
     transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
 }
 
@@ -190,14 +187,14 @@ li a::before {
     width: 34px;
     height: 34px;
     place-items: center;
-    color: #59649f;
+    color: var(--accent-strong);
     font-family: "Manrope", sans-serif;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.04em;
-    border: 1px solid rgba(129, 141, 197, 0.2);
+    border: 1px solid rgba(111, 101, 130, 0.16);
     border-radius: 10px;
-    background: linear-gradient(145deg, #e4e8fb, #f8e5ee);
+    background: #f0edf4;
 }
 
 li a::after {
@@ -208,30 +205,30 @@ li a::after {
     width: 28px;
     height: 28px;
     place-items: center;
-    color: #6975b3;
+    color: var(--accent-strong);
     font-family: "Manrope", sans-serif;
     font-weight: 700;
     font-size: 18px;
     border-radius: 50%;
-    background: #f0f1fc;
+    background: #f1eef5;
     transition: transform 180ms ease, background 180ms ease;
 }
 
 li a:hover {
-    transform: translateY(-3px);
-    border-color: rgba(119, 127, 196, 0.42);
+    transform: translateY(-2px);
+    border-color: rgba(111, 96, 128, 0.34);
     background: var(--surface-hover);
-    box-shadow: 0 14px 30px rgba(76, 84, 125, 0.14);
+    box-shadow: 0 14px 28px rgba(73, 63, 91, 0.11);
 }
 
 li a:hover::after {
     transform: translateX(3px);
-    background: #e7e9fa;
+    background: #e8e3ee;
 }
 
 li a:focus-visible,
 logotohome a:focus-visible {
-    outline: 2px solid #8791ce;
+    outline: 2px solid var(--accent);
     outline-offset: 4px;
 }
 
@@ -242,8 +239,8 @@ p {
 }
 
 span.blackback {
-    background: #e1e5f7;
-    color: #30364b;
+    background: #eae5f1;
+    color: #514b60;
 }
 
 @media (max-width: 680px) {
@@ -265,7 +262,7 @@ span.blackback {
     h1 {
         max-width: 100%;
         margin-bottom: 48px;
-        font-size: clamp(38px, 12vw, 58px);
+        font-size: clamp(30px, 8.5vw, 42px);
     }
 
     h1::before {
@@ -275,7 +272,7 @@ span.blackback {
 
     h2 {
         margin-top: 42px;
-        font-size: 17px;
+        font-size: 16px;
     }
 
     ol {
