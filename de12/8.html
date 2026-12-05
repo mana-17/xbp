@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fbf8f2">
+    <meta name="description" content="気分と予算に合わせて、関東のお出かけ先を見つけよう。">
+    <title>WHERE TO GO? — 週末のおでかけ診断</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/where-to-go.css">
+    <script src="./where-to-go.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="wordmark" href="./8.html" aria-label="WHERE TO GO? ホーム">
+            <span class="wordmark-icon" aria-hidden="true">✳</span>
+            <span>WHERE TO GO<span class="wordmark-question">?</span></span>
+        </a>
+        <div class="header-actions">
+            <button class="header-favorites" id="open-favorites-button" type="button" aria-label="お気に入りを見る">
+                <span aria-hidden="true">♡</span> <span>お気に入り</span> <span class="favorite-count" id="favorite-count">0</span>
+            </button>
+            <span class="favorite-status" id="favorite-status" role="status" aria-live="polite"></span>
+        </div>
+    </header>
+
+    <main>
+        <section class="screen hero-screen is-active" id="home-screen" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> TOKYO · KANAGAWA · SAITAMA GUIDE</p>
+                <h1 id="hero-title">まだ知らない、<br>好きな場所へ。</h1>
+                <p class="hero-description">気分や予算に合わせて、あなたにぴったりのお出かけ先を提案します。</p>
+                <button class="button button-primary hero-button" id="start-button" type="button">
+                    お出かけ先を探す <span aria-hidden="true">↗</span>
+                </button>
+                <p class="hero-footnote">東京・神奈川・埼玉からご提案</p>
+            </div>
+            <div class="hero-art" aria-label="週末に出かけたくなる関東の風景">
+                <div class="hero-photo hero-photo-main">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1100&q=85" alt="自然光が差し込む落ち着いたカフェ">
+                    <div class="hero-photo-fallback" hidden aria-hidden="true">A SOFT WEEKEND<br>IN THE CITY</div>
+                </div>
+                <div class="hero-photo hero-photo-small">
+                    <img src="https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=600&q=85" alt="旅先の街並みと日本の風景">
+                    <div class="hero-photo-fallback" hidden aria-hidden="true">TOKYO<br>WEEKEND</div>
+                </div>
+                <span class="hero-caption">FIND YOUR<br>HAPPY PLACE</span>
+            </div>
+            <div class="hero-bottom"><span>SCROLL TO YOUR NEXT ADVENTURE</span><span aria-hidden="true">↓</span></div>
+        </section>
+
+        <section class="screen quiz-screen" id="quiz-screen" aria-labelledby="quiz-title" hidden>
+            <div class="section-heading">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> LET'S PLAN A DAY OUT</p>
+                <h1 id="quiz-title">今日はどんな気分？</h1>
+            </div>
+
+            <form id="search-form">
+                <fieldset class="choice-group">
+                    <legend><span class="step-number">01</span> どんなふうに過ごしたい？<span class="optional-note">ひとつ選択</span></legend>
+                    <div class="choice-grid mood-grid">
+                        <label class="choice-card">
+                            <input type="radio" name="mood" value="nature">
+                            <span class="choice-emoji" aria-hidden="true">🌿</span><span class="choice-label">自然に癒されたい</span>
+                        </label>
+                        <label class="choice-card">
+                            <input type="radio" name="mood" value="food">
+                            <span class="choice-emoji" aria-hidden="true">🍰</span><span class="choice-label">おいしいもの巡り</span>
+                        </label>
+                        <label class="choice-card">
+                            <input type="radio" name="mood" value="culture">
+                            <span class="choice-emoji" aria-hidden="true">🎨</span><span class="choice-label">街や文化を楽しむ</span>
+                        </label>
+                        <label class="choice-card">
+                            <input type="radio" name="mood" value="active">
+                            <span class="choice-emoji" aria-hidden="true">🌊</span><span class="choice-label">アクティブに遊ぶ</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="choice-group">
+                    <legend><span class="step-number">02</span> 予算はどのくらい？<span class="optional-note">ひとつ選択</span></legend>
+                    <div class="choice-grid budget-grid">
+                        <label class="choice-card choice-card-compact">
+                            <input type="radio" name="budget" value="low">
+                            <span class="choice-label">のんびり節約 <small>〜¥3,000</small></span>
+                        </label>
+                        <label class="choice-card choice-card-compact">
+                            <input type="radio" name="budget" value="mid">
+                            <span class="choice-label">ほどよく満喫 <small>¥3,000〜¥8,000</small></span>
+                        </label>
+                        <label class="choice-card choice-card-compact">
+                            <input type="radio" name="budget" value="high">
+                            <span class="choice-label">今日は贅沢に <small>¥8,000〜</small></span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="choice-group">
+                    <legend><span class="step-number">03</span> 行きたいエリアは？<span class="optional-note">ひとつ選択</span></legend>
+                    <div class="choice-grid area-grid">
+                        <label class="choice-card choice-card-compact"><input type="radio" name="area" value="東京都"><span class="choice-label">東京都</span></label>
+                        <label class="choice-card choice-card-compact"><input type="radio" name="area" value="神奈川県"><span class="choice-label">神奈川県</span></label>
+                        <label class="choice-card choice-card-compact"><input type="radio" name="area" value="埼玉県"><span class="choice-label">埼玉県</span></label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="choice-group">
+                    <legend><span class="step-number">04</span> 誰と行く？<span class="optional-note">ひとつ選択</span></legend>
+                    <div class="choice-grid companion-grid">
+                        <label class="choice-card choice-card-compact">
+                            <input type="radio" name="companion" value="solo">
+                            <span class="choice-emoji" aria-hidden="true">☕</span><span class="choice-label">ひとり</span>
+                        </label>
+                        <label class="choice-card choice-card-compact">
+                            <input type="radio" name="companion" value="friends">
+                            <span class="choice-emoji" aria-hidden="true">🧋</span><span class="choice-label">友達</span>
+                        </label>
+                        <label class="choice-card choice-card-compact">
+                            <input type="radio" name="companion" value="date">
+                            <span class="choice-emoji" aria-hidden="true">🌷</span><span class="choice-label">恋人</span>
+                        </label>
+                        <label class="choice-card choice-card-compact">
+                            <input type="radio" name="companion" value="family">
+                            <span class="choice-emoji" aria-hidden="true">🏠</span><span class="choice-label">家族</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="choice-group">
+                    <legend><span class="step-number">05</span> 今日の天気は？<span class="optional-note">天気に合わせた場所を優先</span></legend>
+                    <div class="choice-grid weather-grid">
+                        <label class="choice-card choice-card-compact">
+                            <input type="radio" name="weather" value="sunny">
+                            <span class="choice-emoji" aria-hidden="true">☀️</span><span class="choice-label">晴れ</span>
+                        </label>
+                        <label class="choice-card choice-card-compact">
+                            <input type="radio" name="weather" value="cloudy">
+                            <span class="choice-emoji" aria-hidden="true">☁️</span><span class="choice-label">曇り</span>
+                        </label>
+                        <label class="choice-card choice-card-compact">
+                            <input type="radio" name="weather" value="rainy">
+                            <span class="choice-emoji" aria-hidden="true">☔</span><span class="choice-label">雨</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div class="quiz-actions">
+                    <button class="button button-text" id="back-home-button" type="button"><span aria-hidden="true">←</span> トップへ戻る</button>
+                    <button class="button button-secondary" id="surprise-button" type="button"><span aria-hidden="true">✳</span> すべておまかせ</button>
+                    <button class="button button-secondary" id="roulette-button" type="button"><span aria-hidden="true">◎</span> お出かけルーレット</button>
+                    <button class="button button-primary" type="submit">この条件で探す <span aria-hidden="true">↗</span></button>
+                </div>
+            </form>
+        </section>
+
+        <section class="screen results-screen" id="results-screen" aria-labelledby="results-title" hidden>
+            <div class="section-heading results-heading">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR WEEKEND IDEAS</p>
+                <h1 id="results-title">ここに行ってみない？</h1>
+                <p id="results-summary" aria-live="polite"></p>
+            </div>
+            <div class="results-grid" id="results-list"></div>
+            <div class="no-results" id="no-results" hidden>
+                <span aria-hidden="true">☁</span>
+                <h2>条件に合うスポットが見つかりませんでした</h2>
+                <p>エリアや予算などの条件を変えて、もう一度探してみてください。</p>
+                <button class="button button-secondary" id="no-results-edit-button" type="button">条件を変える</button>
+            </div>
+            <div class="results-actions">
+                <button class="button button-text" id="edit-button" type="button"><span aria-hidden="true">←</span> 条件を変える</button>
+                <button class="button button-primary" id="again-button" type="button"><span aria-hidden="true">⟳</span> 別の場所を探す</button>
+            </div>
+        </section>
+
+        <section class="screen favorites-screen" id="favorites-screen" aria-labelledby="favorites-title" hidden>
+            <div class="section-heading results-heading">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR SAVED PLACES</p>
+                <h1 id="favorites-title">お気に入りスポット</h1>
+                <p>気になった場所を、いつでも見返せます。</p>
+            </div>
+            <div class="results-grid" id="favorites-list"></div>
+            <div class="no-results" id="no-favorites" hidden>
+                <span aria-hidden="true">♡</span>
+                <h2>お気に入りはまだありません</h2>
+                <p>スポットカードのハートを押すと、ここに保存されます。</p>
+                <button class="button button-secondary" id="favorites-home-button" type="button">トップへ戻る</button>
+            </div>
+            <div class="results-actions">
+                <button class="button button-text" id="favorites-back-button" type="button"><span aria-hidden="true">←</span> 戻る</button>
+            </div>
+        </section>
+
+        <section class="screen plan-screen" id="plan-screen" aria-labelledby="plan-title" hidden>
+            <div class="section-heading results-heading">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR LITTLE DAY TRIP</p>
+                <h1 id="plan-title">1日おでかけプラン</h1>
+                <p id="plan-summary"></p>
+            </div>
+            <div class="itinerary" id="itinerary"></div>
+            <div class="plan-actions">
+                <a class="button button-secondary" id="plan-map-link" href="#" target="_blank" rel="noopener noreferrer">Googleマップで場所を見る <span aria-hidden="true">↗</span></a>
+                <button class="button button-primary" id="plan-back-button" type="button"><span aria-hidden="true">←</span> おすすめに戻る</button>
+            </div>
+        </section>
+
+        <div class="home-intro" id="home-intro">
+            <section class="home-intro-section about-section" id="about" aria-labelledby="about-title">
+                <div class="home-intro-label">
+                    <span class="home-intro-number">01</span>
+                    <span class="home-intro-eyebrow">ABOUT</span>
+                </div>
+                <div class="home-intro-copy">
+                    <p class="home-intro-kicker">ABOUT / WHERE TO GO?</p>
+                    <h2 id="about-title">「どこ行く？」を、<br>もっと気軽に。</h2>
+                    <p class="home-intro-lead about-description">気分や予算に合わせて、あなたにぴったりのお出かけ先を提案するアプリです。</p>
+                    <p class="home-intro-body about-description">横浜駅からの交通費や現地での予算も確認でき、周辺スポットを組み合わせた1日プランも作成できます。</p>
+                    <p class="home-intro-body about-description">気になる場所はお気に入りに保存して、いつでも見返せます。</p>
+                </div>
+                <div class="about-preview" aria-label="WHERE TO GO? アプリ画面のイメージ">
+                    <div class="preview-screen">
+                        <div class="preview-topbar">
+                            <span class="preview-brand"><span>✳</span> WHERE TO GO?</span>
+                            <span class="preview-favorite">♡ お気に入り</span>
+                        </div>
+                        <div class="preview-content">
+                            <span class="preview-eyebrow">YOUR WEEKEND IDEAS</span>
+                            <strong>今日はどんな気分？</strong>
+                            <div class="preview-options" aria-hidden="true">
+                                <span>自然に癒されたい</span><span>おいしいもの巡り</span>
+                                <span>街や文化を楽しむ</span><span>アクティブに遊ぶ</span>
+                            </div>
+                            <span class="preview-search">この条件で探す　↗</span>
+                        </div>
+                    </div>
+                    <div class="preview-laptop-base" aria-hidden="true"></div>
+                </div>
+            </section>
+
+            <section class="home-intro-section point-section" id="point" aria-labelledby="point-title">
+                <div class="home-intro-label">
+                    <span class="home-intro-number">02</span>
+                    <span class="home-intro-eyebrow">POINT</span>
+                </div>
+                <div class="home-intro-copy">
+                    <p class="home-intro-kicker">SMALL DETAILS, BETTER DAYS</p>
+                    <div class="point-grid">
+                        <article class="point-card">
+                            <span class="point-card-number">01</span>
+                            <span class="point-card-icon" aria-hidden="true">☁</span>
+                            <h3>条件からすぐ見つかる</h3>
+                            <p>気分や予算、エリアを選ぶだけでおすすめの場所が表示されます。</p>
+                        </article>
+                        <article class="point-card">
+                            <span class="point-card-number">02</span>
+                            <span class="point-card-icon" aria-hidden="true">⌖</span>
+                            <h3>周辺スポットも紹介</h3>
+                            <p>行き先の近くにある観光スポットやお店も一緒にチェックできます。</p>
+                        </article>
+                        <article class="point-card">
+                            <span class="point-card-number">03</span>
+                            <span class="point-card-icon" aria-hidden="true">↗</span>
+                            <h3>交通費までわかる</h3>
+                            <p>横浜駅からの往復交通費や現地での費用を確認でき、予算を立てやすくなります。</p>
+                        </article>
+                        <article class="point-card">
+                            <span class="point-card-number">04</span>
+                            <span class="point-card-icon" aria-hidden="true">◷</span>
+                            <h3>1日プランを提案</h3>
+                            <p>周辺スポットを組み合わせて、充実したお出かけプランを作成できます。</p>
+                        </article>
+                        <article class="point-card">
+                            <span class="point-card-number">05</span>
+                            <span class="point-card-icon" aria-hidden="true">♡</span>
+                            <h3>お気に入りを保存</h3>
+                            <p>気になる場所をお気に入りに登録して、いつでも見返せます。</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="home-intro-section movie-section" id="movie" aria-labelledby="movie-title">
+                <div class="home-intro-label">
+                    <span class="home-intro-number">03</span>
+                    <span class="home-intro-eyebrow">MOVIE</span>
+                </div>
+                <div class="home-intro-copy">
+                    <p class="home-intro-kicker">SEE IT IN ACTION</p>
+                    <h2 id="movie-title">実際の使用動画</h2>
+                    <div class="movie-frame" id="movie-frame">
+                        <div class="movie-placeholder" id="movie-placeholder">
+                            <span class="movie-play-icon" aria-hidden="true">▶</span>
+                            <strong>使用動画をここに表示できます</strong>
+                            <p>YouTubeのURLを設定すると、このスペースで再生できます。</p>
+                        </div>
+                    </div>
+                    <p class="movie-caption">使い方や画面の流れを、動画でご覧いただけます。</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <span>WHERE TO GO? <span aria-hidden="true">✿</span></span>
+        <span>MADE FOR YOUR LITTLE DAYS OFF</span>
+    </footer>
+</body>
+</html>
