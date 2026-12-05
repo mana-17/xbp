@@ -8,7 +8,7 @@
     <title>WHERE TO GO? — 週末のおでかけ診断</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./css/where-to-go.css">
     <script src="./where-to-go.js" defer></script>
 </head>
@@ -46,7 +46,6 @@
                     <img src="https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=600&q=85" alt="旅先の街並みと日本の風景">
                     <div class="hero-photo-fallback" hidden aria-hidden="true">TOKYO<br>WEEKEND</div>
                 </div>
-                <span class="hero-caption">FIND YOUR<br>HAPPY PLACE</span>
             </div>
             <div class="hero-bottom"><span>SCROLL TO YOUR NEXT ADVENTURE</span><span aria-hidden="true">↓</span></div>
         </section>
@@ -219,23 +218,14 @@
                     <p class="home-intro-body about-description">横浜駅からの交通費や現地での予算も確認でき、周辺スポットを組み合わせた1日プランも作成できます。</p>
                     <p class="home-intro-body about-description">気になる場所はお気に入りに保存して、いつでも見返せます。</p>
                 </div>
-                <div class="about-preview" aria-label="WHERE TO GO? アプリ画面のイメージ">
-                    <div class="preview-screen">
-                        <div class="preview-topbar">
-                            <span class="preview-brand"><span>✳</span> WHERE TO GO?</span>
-                            <span class="preview-favorite">♡ お気に入り</span>
-                        </div>
-                        <div class="preview-content">
-                            <span class="preview-eyebrow">YOUR WEEKEND IDEAS</span>
-                            <strong>今日はどんな気分？</strong>
-                            <div class="preview-options" aria-hidden="true">
-                                <span>自然に癒されたい</span><span>おいしいもの巡り</span>
-                                <span>街や文化を楽しむ</span><span>アクティブに遊ぶ</span>
-                            </div>
-                            <span class="preview-search">この条件で探す　↗</span>
-                        </div>
-                    </div>
-                    <div class="preview-laptop-base" aria-hidden="true"></div>
+                <div class="about-preview">
+                    <img
+                        class="app-preview-image"
+                        src="./images/where-to-go-app-preview.png"
+                        alt="WHERE TO GO?のトップ画面。気分や予算に合わせてお出かけ先を探せます。"
+                        loading="eager"
+                    >
+                    <span class="about-preview-caption">WHERE TO GO? / APP PREVIEW</span>
                 </div>
             </section>
 
@@ -287,24 +277,31 @@
                     <span class="home-intro-eyebrow">MOVIE</span>
                 </div>
                 <div class="home-intro-copy">
-                    <p class="home-intro-kicker">SEE IT IN ACTION</p>
-                    <h2 id="movie-title">実際の使用動画</h2>
+                    <h2 id="movie-title">HOW TO USE</h2>
+                    <p class="movie-description">実際の使い方</p>
                     <div class="movie-frame" id="movie-frame">
                         <div class="movie-placeholder" id="movie-placeholder">
                             <span class="movie-play-icon" aria-hidden="true">▶</span>
-                            <strong>使用動画をここに表示できます</strong>
-                            <p>YouTubeのURLを設定すると、このスペースで再生できます。</p>
+                            <strong><iframe width="560" height="315" src="https://www.youtube.com/embed/sXQX2PcKBwQ?si=MDslFAUirUQcH8GI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></strong>
+                        
                         </div>
                     </div>
-                    <p class="movie-caption">使い方や画面の流れを、動画でご覧いただけます。</p>
                 </div>
             </section>
         </div>
     </main>
 
     <footer class="site-footer">
-        <span>WHERE TO GO? <span aria-hidden="true">✿</span></span>
-        <span>MADE FOR YOUR LITTLE DAYS OFF</span>
+        <div class="footer-brand">
+            <a class="footer-wordmark" href="./8.html">WHERE TO GO?</a>
+            <p>まだ知らない、好きな場所へ。</p>
+        </div>
+        <nav class="footer-nav" aria-label="ページ内ナビゲーション">
+            <a href="#about">ABOUT</a>
+            <a href="#point">POINT</a>
+            <a href="#movie">MOVIE</a>
+        </nav>
+        <small class="footer-copyright">© WHERE TO GO?</small>
     </footer>
 </body>
 </html>
