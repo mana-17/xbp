@@ -1,37 +1,90 @@
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>風呂キャン回避ゲーム</title>
 <main class="bath-page">
 <header class="bath-heading">
     <p class="bath-kicker">A SMALL NIGHT ROUTINE</p>
     <h1>🛁 風呂キャン回避ゲーム</h1>
-    <p class="bath-intro">中1時から朝6時までの間に、さまざまな誘惑や面倒くささに負けず、お風呂に入ることを目指すゲームです。<br>
+    <p class="bath-intro">夜中1時から朝6時までの間に、さまざまな誘惑や面倒くささに負けず、お風呂に入ることを目指すゲームです。<br>
     選択肢によってストーリーが分岐し、無事にお風呂に入ることができればクリアです！</p>
 </header>
 
 <section class="flowchart" aria-labelledby="flowchart-title">
     <div class="flowchart-heading">
-        <p class="flowchart-kicker">HOW TO PLAY</p>
-        <h2 id="flowchart-title">ゲームの進み方</h2>
+        <p class="flowchart-kicker">GAME FLOW</p>
+        <h2 id="flowchart-title">ストーリー</h2>
+        <p>この先の展開は、プレイして確かめてみてください。</p>
     </div>
 
-    <div class="how-flow">
-        <div class="how-step">
-            <span class="how-step-label">🌙 START</span>
-            <span>物語の始まり</span>
+    <div class="flow-start">
+        <span class="flow-icon" aria-hidden="true">🌙</span>
+        <div>
+            <span class="flow-step-label">START</span>
+            <strong>夜の物語が、ここから始まる</strong>
         </div>
-        <span class="how-arrow" aria-hidden="true">→</span>
-        <div class="how-step">
-            <span class="how-step-label">🤔 CHOICE</span>
-            <span>あなたの選択</span>
+    </div>
+    <div class="flow-down" aria-hidden="true">↓</div>
+
+    <div class="flow-step">
+        <div class="flow-question">
+            <span class="flow-icon" aria-hidden="true">✨</span>
+            <div>
+                <span class="flow-step-label">A NEW TURN</span>
+                <h3>選択のたびに、物語が分岐</h3>
+            </div>
         </div>
-        <span class="how-arrow" aria-hidden="true">→</span>
-        <div class="how-step">
-            <span class="how-step-label">✨ CHALLENGE</span>
-            <span>待ち受ける試練</span>
+        <div class="flow-branches">
+            <div class="flow-branch">
+                <span class="flow-choice">予想外の展開</span>
+                <span class="flow-connector" aria-hidden="true">↓</span>
+                <span class="flow-outcome">思いがけない出来事が待っている</span>
+            </div>
+            <div class="flow-branch">
+                <span class="flow-choice">もうひとつの道</span>
+                <span class="flow-connector" aria-hidden="true">↓</span>
+                <span class="flow-outcome">次の試練へとつながっていく</span>
+            </div>
         </div>
-        <span class="how-arrow" aria-hidden="true">→</span>
-        <div class="how-step how-step-mystery">
-            <span class="how-step-label">❔ ???</span>
-            <span>続きはプレイで</span>
+    </div>
+    <div class="flow-merge">
+        <span class="flow-merge-arrow" aria-hidden="true">↘　↙</span>
+        <strong>物語は続いていく</strong>
+    </div>
+    <div class="flow-down" aria-hidden="true">↓</div>
+
+    <div class="flow-step">
+        <div class="flow-question">
+            <span class="flow-icon" aria-hidden="true">🧭</span>
+            <div>
+                <span class="flow-step-label">NEXT CHAPTER</span>
+                <h3>新たな試練が、行く先を揺らす</h3>
+            </div>
+        </div>
+        <div class="flow-branches">
+            <div class="flow-branch">
+                <span class="flow-choice">まだ見ぬ展開</span>
+                <span class="flow-connector" aria-hidden="true">↓</span>
+                <span class="flow-outcome">どこへ向かうかは、あなた次第</span>
+            </div>
+            <div class="flow-branch">
+                <span class="flow-choice">予想外の分岐</span>
+                <span class="flow-connector" aria-hidden="true">↓</span>
+                <span class="flow-outcome">思いがけない道が開けるかも</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="flow-merge">
+        <span class="flow-merge-arrow" aria-hidden="true">↘　↙</span>
+        <strong>そして、物語はいよいよ結末へ</strong>
+    </div>
+    <div class="flow-down" aria-hidden="true">↓</div>
+
+    <div class="flow-end">
+        <span class="flow-icon" aria-hidden="true">🌿</span>
+        <div>
+            <span class="flow-step-label">GOAL</span>
+            <strong>???END</strong>
+            <span class="flow-detail">結末はプレイしてからのお楽しみ！</span>
         </div>
     </div>
 </section>
