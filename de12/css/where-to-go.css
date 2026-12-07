@@ -505,35 +505,6 @@ h1 {
     letter-spacing: -0.055em;
     line-height: 1.5;
 }
-.home-intro-lead { max-width: 720px; margin: 20px 0 12px; color: #725e55; font-size: 14px; font-weight: 400; line-height: 2; }
-.home-intro-body { max-width: 720px; margin: 0; color: var(--muted); font-size: 12px; line-height: 2.1; }
-.about-section {
-    grid-template-columns: 150px minmax(0, 1fr) minmax(320px, 0.95fr);
-    align-items: start;
-}
-.about-section .home-intro-copy { max-width: 510px; }
-.about-description { max-width: 460px; }
-.about-description + .about-description { margin-top: 12px; }
-.about-preview {
-    align-self: center;
-    width: min(100%, 440px);
-    justify-self: end;
-    overflow: hidden;
-    border: 1px solid #eadbd2;
-    border-radius: 15px;
-    background: var(--paper);
-    box-shadow: 0 18px 40px rgba(100, 71, 57, 0.12);
-}
-.app-preview-image { display: block; width: 100%; height: auto; }
-.about-preview-caption {
-    display: block;
-    padding: 10px 14px 11px;
-    color: #a28f84;
-    font-family: "DM Sans", sans-serif;
-    font-size: 8px;
-    font-weight: 600;
-    letter-spacing: 0.15em;
-}
 .point-section { width: 100%; padding-right: max(48px, calc((100vw - 1080px) / 2)); padding-left: max(48px, calc((100vw - 1080px) / 2)); background: rgba(247, 231, 226, 0.32); }
 .point-section .home-intro-copy { min-width: 0; }
 .home-intro-kicker {
@@ -595,7 +566,7 @@ h1 {
     .hero-copy { padding: 20px 2px 6px; }
     .hero-copy .eyebrow { margin-bottom: 19px; }
     .hero-copy h1 { font-size: clamp(36px, 9.5vw, 48px); }
-    .hero-description { margin: 13px 0 22px; font-size: 13px; }
+    .hero-description { margin: 13px 0 22px; font-size: 14px; }
     .mobile-only { display: initial; }
     .hero-art { height: min(410px, 95vw); margin-top: 20px; }
     .hero-photo-main { right: 6%; width: 72%; height: 85%; }
@@ -605,10 +576,6 @@ h1 {
     .quiz-screen, .results-screen, .favorites-screen, .plan-screen { width: calc(100% - 40px); padding: 38px 0 64px; }
     .home-intro-section { width: calc(100% - 40px); grid-template-columns: 1fr; gap: 19px; padding: 62px 0; }
     .home-intro-label { flex-direction: row; align-items: center; gap: 9px; padding-top: 0; }
-    .about-section { grid-template-columns: 1fr; }
-    .about-section .home-intro-copy { max-width: none; }
-    .about-preview { width: min(100%, 520px); justify-self: center; margin-top: 5px; }
-    .about-preview-caption { padding: 9px 12px; }
     .point-section { width: 100%; padding-right: 20px; padding-left: 20px; }
     .point-grid { gap: 9px; }
     .point-card { min-height: 184px; padding: 16px 13px; }
@@ -726,7 +693,7 @@ body {
     letter-spacing: -0.065em;
     line-height: 1.34;
 }
-.hero-description { max-width: 450px; margin: 22px 0 30px; color: #7d6e66; font-size: 14px; line-height: 2.1; }
+.hero-description { max-width: 450px; margin: 22px 0 30px; color: #7d6e66; font-size: 16px; line-height: 2.1; }
 .hero-button { min-width: 215px; min-height: 56px; justify-content: space-between; padding: 0 23px; }
 .hero-footnote { margin-top: 20px; font-size: 10px; letter-spacing: 0.08em; }
 .hero-art { height: min(590px, 66vw); min-height: 430px; }
@@ -802,22 +769,6 @@ body {
 .home-intro-number { font-size: 11px; }
 .home-intro-number::after { width: 28px; background: #d9b8ad; }
 .home-intro-copy h2 { font-size: clamp(31px, 3.4vw, 43px); letter-spacing: -0.06em; line-height: 1.4; }
-.home-intro-lead { max-width: 570px; margin-top: 22px; font-size: 14px; line-height: 2.05; }
-.home-intro-body { max-width: 560px; font-size: 12px; line-height: 2.15; }
-.about-section {
-    grid-template-columns: 150px minmax(0, 0.92fr) minmax(360px, 1.08fr);
-    align-items: center;
-}
-.about-section .home-intro-copy { max-width: 520px; }
-.about-description { max-width: 500px; }
-.about-preview {
-    width: min(100%, 500px);
-    border-color: #e7ddd4;
-    border-radius: 6px;
-    box-shadow: 0 22px 52px rgba(67, 51, 42, 0.12);
-}
-.about-preview-caption { padding: 11px 15px 12px; font-size: 8px; letter-spacing: 0.18em; }
-
 .point-section {
     width: 100%;
     padding-right: max(56px, calc((100vw - 1160px) / 2));
@@ -871,7 +822,7 @@ body {
     .hero-copy { max-width: 700px; padding: 18px 4px 8px; }
     .hero-copy .eyebrow { margin-bottom: 22px; }
     .hero-copy h1 { max-width: 600px; font-size: clamp(40px, 6.3vw, 50px); line-height: 1.38; }
-    .hero-description { max-width: 520px; margin: 17px 0 24px; font-size: 13px; }
+    .hero-description { max-width: 520px; margin: 17px 0 24px; font-size: 14px; }
     .hero-art { width: min(100%, 650px); height: min(520px, 90vw); min-height: 320px; justify-self: center; margin-top: 18px; }
     .hero-photo-main { right: 6%; width: 74%; height: 87%; }
     .hero-photo-small { right: 66%; width: 35%; height: 37%; }
@@ -879,9 +830,6 @@ body {
     .quiz-screen, .results-screen, .favorites-screen, .plan-screen { width: calc(100% - 44px); padding-top: 50px; padding-bottom: 72px; }
     .home-intro-section { width: calc(100% - 44px); grid-template-columns: 1fr; gap: 22px; padding-top: 70px; padding-bottom: 70px; }
     .home-intro-label { gap: 9px; }
-    .about-section { grid-template-columns: 1fr; }
-    .about-section .home-intro-copy { max-width: 650px; }
-    .about-preview { width: min(100%, 620px); justify-self: center; margin-top: 8px; }
     .point-section { width: 100%; padding-right: 22px; padding-left: 22px; }
     .point-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
     .point-card { min-height: 190px; padding: 19px 17px; }
@@ -902,7 +850,7 @@ body {
     .hero-copy { padding-right: 1px; padding-left: 1px; }
     .hero-copy .eyebrow { gap: 8px; margin-bottom: 19px; font-size: 8px; letter-spacing: 0.15em; }
     .hero-copy h1 { font-size: clamp(38px, 10.1vw, 48px); letter-spacing: -0.07em; }
-    .hero-description { margin: 13px 0 20px; font-size: 12px; line-height: 2; }
+    .hero-description { margin: 13px 0 20px; font-size: 14px; line-height: 2; }
     .hero-button { min-width: 190px; min-height: 50px; }
     .hero-art { height: 330px; min-height: 0; margin-top: 22px; }
     .hero-photo-main { right: 5%; width: 75%; height: 87%; }
@@ -926,8 +874,6 @@ body {
     .result-description { font-size: 11px; }
     .home-intro-section { width: calc(100% - 36px); gap: 17px; padding-top: 56px; padding-bottom: 56px; }
     .home-intro-copy h2 { font-size: 29px; }
-    .home-intro-lead { margin-top: 16px; font-size: 13px; }
-    .home-intro-body { font-size: 11px; }
     .point-section, .movie-section { width: 100%; padding-right: 18px; padding-left: 18px; }
     .point-grid { grid-template-columns: 1fr; gap: 10px; }
     .point-card { min-height: 0; padding: 18px; }

@@ -1,0 +1,20 @@
+@charset "utf-8";
+
+body.design-portfolio {
+    font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+}
+
+body.design-portfolio h1 {
+    font-family: "Cormorant Garamond", "Zen Kaku Gothic New", sans-serif;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+body.design-portfolio h2,
+body.design-portfolio > ol > li > a {
+    font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.025em;
+}

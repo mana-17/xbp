@@ -1,0 +1,14 @@
+@charset "utf-8";
+
+html:has(body > logotohome + h1 + h2 + ol) {
+    background-color: #f7f0ed;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)' opacity='.035'/%3E%3Cg fill='%23985F68' font-family='Georgia,serif' font-size='1.15' letter-spacing='.25' opacity='.16'%3E%3Ctext x='25' y='7'%3EXBP / CREATIVE ARCHIVE%3C/text%3E%3C/g%3E%3Cg fill='none' stroke='%23985F68' stroke-width='.08' opacity='.16'%3E%3Cpath d='M2 5V95 M98 5V95 M4 3H96'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent 58%);
+    background-size: 100% 100%, 100% 100%;
+    background-repeat: no-repeat;
+}
+
+body:has(> logotohome + h1 + h2 + ol) {
+    background-color: transparent !important;
+}

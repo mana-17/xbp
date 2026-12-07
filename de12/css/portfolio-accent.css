@@ -1,0 +1,32 @@
+@charset "utf-8";
+
+body.design-portfolio {
+    --accent: #b88d9b;
+    --accent-strong: #9b707e;
+    --surface-hover: #f2e8e9;
+}
+
+body.design-portfolio h1::after {
+    background: #b88d9b;
+}
+
+body.design-portfolio h1::before,
+body.design-portfolio h2::before,
+body.design-portfolio > ol > li > a::before,
+body.design-portfolio > ol > li > a::after {
+    color: #9b707e;
+}
+
+body.design-portfolio h2::before,
+body.design-portfolio > ol > li > a::before {
+    border-color: #b88d9b;
+    background: #f2e8e9;
+}
+
+body.design-portfolio > ol > li > a::after {
+    background: #f2e8e9;
+}
+
+body.design-portfolio > ol > li > a:hover::after {
+    background: #ead9de;
+}
